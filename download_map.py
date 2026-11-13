@@ -19,10 +19,10 @@ import certifi
 
 OVERPASS_SERVERS = [
     "https://overpass.kumi.systems/api/",
-    "https://z.overpass-api.de/api/",
     "https://maps.mail.ru/osm/tools/overpass/api/",
     "https://overpass.osm.rambler.ru/cgi/",
     "https://overpass.private.coffee/api/",
+    "https://z.overpass-api.de/api/",
     "https://overpass-api.de/api/",  # last resort
 ]
 
