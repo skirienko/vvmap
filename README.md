@@ -27,3 +27,4 @@ Mirror sites:
 * http://overpass.openstreetmap.fr/api/ # unavailable
 
 Source: https://cadshift.com/blog/qgis-overpass-406-not-acceptable-mirror-endpoints/
+Another: https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances
