@@ -229,24 +229,21 @@ def collect_part_polygons(root):
 
 
 def build_relation_polygons(rel):
-    outers = []
-    inners = []
+    outer_ways = []
+    inner_ways = []
     for member in rel.findall('./member'):
         if member.attrib.get('type') != 'way':
             continue
         refs = osm_ways.get(member.attrib['ref'])
         if not refs:
             continue
-        ring = refs_to_ring(refs)
-        if not ring:
-            continue
-        coords = [nodes2[r] for r in ring if r in nodes2]
-        if len(coords) < 4:
-            continue
         if member.attrib.get('role') == 'inner':
-            inners.append(coords)
+            inner_ways.append(refs)
         else:
-            outers.append(coords)
+            outer_ways.append(refs)
+
+    outers = refs_to_rings(outer_ways)
+    inners = refs_to_rings(inner_ways)
 
     polygons = [[outer] for outer in outers]
     for inner in inners:
@@ -259,6 +256,35 @@ def build_relation_polygons(rel):
         if not attached:
             polygons.append([inner])
     return polygons
+
+
+def refs_to_rings(ways):
+    """Join relation member ways by shared endpoints into closed rings."""
+    remaining = [list(refs) for refs in ways if len(refs) >= 2]
+    rings = []
+    while remaining:
+        ring = remaining.pop(0)
+        while ring[0] != ring[-1]:
+            for index, way in enumerate(remaining):
+                if way[0] == ring[-1]:
+                    ring.extend(way[1:])
+                elif way[-1] == ring[-1]:
+                    ring.extend(reversed(way[:-1]))
+                elif way[-1] == ring[0]:
+                    ring = way[:-1] + ring
+                elif way[0] == ring[0]:
+                    ring = list(reversed(way[1:])) + ring
+                else:
+                    continue
+                remaining.pop(index)
+                break
+            else:
+                # Incomplete relation geometry: discard rather than inventing
+                # a closing edge that could classify unrelated streets.
+                break
+        if len(ring) >= 4 and ring[0] == ring[-1]:
+            rings.append([nodes2[ref] for ref in ring if ref in nodes2])
+    return [ring for ring in rings if len(ring) >= 4]
 
 
 def refs_to_ring(refs):
