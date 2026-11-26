@@ -12,13 +12,13 @@ type ThemeGJProps = {
 const topic = 'theme';
 // person, ship, tree, stone, place
 const legend: Legend = {
-    'person': {color: SCHEME.default, description: 'личность'},
+    'person': {color: SCHEME.flesh, description: 'личность'},
     'ship': {color: SCHEME.blue, description: 'судно'},
     'place': {color: SCHEME.peach, description: 'место'},
     'tree': {color: SCHEME.green, description: 'дерево'},
     'flower': {color: SCHEME.purple, description: 'цветок'},
     'berry': {color: SCHEME.red, description: 'ягода'},
-    'stone': {color:'black', description: 'камень'},
+    'stone': {color:SCHEME.neutral, description: 'камень'},
 }
 
 export default class Theme extends Topic {

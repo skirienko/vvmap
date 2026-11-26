@@ -8,7 +8,7 @@ const subscribeToDarkModeChange: (listener: (isDark: boolean) => any) => void = 
     }
 }
 
-type ColorName = 'default' | 'red' | 'blue' | 'green' | 'purple' | 'yellow' | 'orange' | 'peach' | 'neutral';
+type ColorName = 'default' | 'red' | 'blue' | 'green' | 'purple' | 'yellow' | 'orange' | 'peach' | 'flesh' | 'neutral';
 type ColorScheme = Record<ColorName, string>;
 
 const LIGHT: ColorScheme = {
@@ -20,6 +20,7 @@ const LIGHT: ColorScheme = {
     yellow: '#FFDD66',
     orange: '#ff8f33',
     peach: '#cc9c72',
+    flesh: '#e7a56d',
     neutral: '#99AA99',
 };
 const DARK: ColorScheme = {
@@ -31,6 +32,7 @@ const DARK: ColorScheme = {
     yellow: '#a88f32',
     orange: '#99561f',
     peach: '#805e40',
+    flesh: '#eec099',
     neutral: '#738073',
 };
 
