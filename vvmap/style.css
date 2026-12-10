@@ -72,6 +72,8 @@ select.switcher {
 .maplibregl-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--bg-color) }
 .maplibregl-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--bg-color) }
 
+.maplibregl-popup-content > * { margin: .5em 0 }
+
 @media (prefers-color-scheme: dark) {
     :root {
         --bg-color: #262624;

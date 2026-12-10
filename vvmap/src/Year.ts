@@ -66,11 +66,22 @@ const getTitle = (name: string, part: string): string => {
   return part != MAIN ? `<b>${name}</b> (${part})` : `<b>${name}</b>`;
 };
 
+function getSource(src: string) {
+  if (src === 'wikimapia') return '<abbr title="Wikimapia">W</abbr>';
+  if (src.startsWith('https://')) return `<a href="${src}">${src}</a>`;
+  return src || '';
+}
+
 export default class Year extends Topic {
   topic: string = topic;
   geojsonURL: string = yearURL;
   title: string = "Карта Владивостока — улицы по годам";
   legend: Legend = legend;
   maplibreColorMatch: ExpressionSpecification = ML_YEAR;
-  getText = ({name, descr, part, year, src}: YearGJProperties) => `${getTitle(name, part)}: ${year}<br>${descr}<br>${src||''}`;
+  getText = ({name, descr, part, year, src}: YearGJProperties) => {
+
+    return `<h3>${getTitle(name, part)}: ${year}</h3>
+            <p>${descr}</p>
+            <p style="text-align:right">${getSource(src)}</p>`;
+  };
 }

@@ -338,7 +338,6 @@ def load_years():
                 if len(row) > 2:
                     feature['descr'] = row[2]
                 if len(row) > 3 and row[3] != '':
-                    print(f'src: {row[3]}')
                     feature['src'] = row[3]
                 result[key] = feature
     return result
