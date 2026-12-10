@@ -74,6 +74,7 @@ def generate_geojson(topic, store):
     geojson = {'type': 'FeatureCollection', 'features': []}
     unknown = []
 
+    plus = ['descr', 'src']
     for key in ways:
         way = ways[key]
         name = way['name']
@@ -91,8 +92,9 @@ def generate_geojson(topic, store):
         if src:
             result[key] = way
             result[key][topic] = src['value']
-            if 'descr' in src:
-                result[key]['descr'] = src['descr']
+            for field in plus:
+                if field in src:
+                    result[key][field] = src[field]
             src['used'] += 1
         else:
             unknown.append(f'{name} [{way["part"]}]')
@@ -103,8 +105,10 @@ def generate_geojson(topic, store):
         feat['properties']['name'] = name
         feat['properties']['part'] = result[key]['part']
         feat['properties'][topic] = result[key][topic]
-        if 'descr' in result[key]:
-            feat['properties']['descr'] = result[key]['descr']
+        for field in plus:
+            if field in result[key]:
+                feat['properties'][field] = result[key][field]
+
         feat['geometry'] = {}
         if len(ways2[key]) == 1:
             feat['geometry']['type'] = 'LineString'
@@ -333,6 +337,9 @@ def load_years():
                 feature = {'name': name, 'part': part, 'value': row[1], 'used': 0}
                 if len(row) > 2:
                     feature['descr'] = row[2]
+                if len(row) > 3 and row[3] != '':
+                    print(f'src: {row[3]}')
+                    feature['src'] = row[3]
                 result[key] = feature
     return result
 

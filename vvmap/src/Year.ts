@@ -9,6 +9,7 @@ type YearGJProperties = {
   descr: string,
   part: string,
   year: string,
+  src: string,
 }
 
 const topic = 'year';
@@ -71,5 +72,5 @@ export default class Year extends Topic {
   title: string = "Карта Владивостока — улицы по годам";
   legend: Legend = legend;
   maplibreColorMatch: ExpressionSpecification = ML_YEAR;
-  getText = ({name, descr, part, year}: YearGJProperties) => `${getTitle(name, part)}: ${year}<br>${descr}`;
+  getText = ({name, descr, part, year, src}: YearGJProperties) => `${getTitle(name, part)}: ${year}<br>${descr}<br>${src||''}`;
 }
