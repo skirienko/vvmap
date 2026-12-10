@@ -68,7 +68,7 @@ const getTitle = (name: string, part: string): string => {
 
 function getSource(src: string) {
   if (src === 'wikimapia') return '<abbr title="Wikimapia">W</abbr>';
-  if (src.startsWith('https://')) return `<a href="${src}">${src}</a>`;
+  if (src && src.startsWith('https://')) return `<a href="${src}">${src}</a>`;
   return src || '';
 }
 
