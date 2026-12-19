@@ -18,6 +18,7 @@ import certifi
 
 
 OVERPASS_SERVERS = [
+    "https://api.overpass.ch/v1/ovp_NmkHlTVJTdx4rOmGs0Bsmv5YingobAad/",
     "https://overpass.kumi.systems/api/",
     "https://maps.mail.ru/osm/tools/overpass/api/",
     "https://overpass.osm.rambler.ru/cgi/",
